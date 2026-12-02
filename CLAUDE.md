@@ -34,7 +34,9 @@ using its static-export / GitHub Pages path (no server, no form).
 ## Deployment
 - Repo: `ParadigmAI/general-synthesis` (public — Pages is free on public repos; org is on the free plan).
 - Pages source = GitHub Actions. Workflow passes `configure-pages`' `base_path` as `PAGES_BASE_PATH`,
-  which `next.config.ts` uses as `basePath`. Currently served at `https://paradigmai.github.io/general-synthesis/`.
-- Custom domain not set yet. When it is: add `public/CNAME` with the domain, set it in repo Settings → Pages,
-  DNS = four apex `A` records (185.199.108–111.153) + `www` CNAME → `paradigmai.github.io`, then Enforce HTTPS.
-  base_path becomes empty automatically, so no config change needed.
+  which `next.config.ts` uses as `basePath`. Served at `https://generalsynthesis.org` (the old `paradigmai.github.io/general-synthesis/` URL redirects to it).
+- Custom domain: `generalsynthesis.org` (bought at GoDaddy 2026-12-02). `public/CNAME` holds it and it is set in
+  repo Settings → Pages. GoDaddy DNS = four apex `A` records (185.199.108–111.153) + `www` CNAME → `paradigmai.github.io`
+  (nameservers stay GoDaddy's default). `base_path` is empty now, so no config change was needed.
+- Enforce HTTPS only works once GitHub has issued the certificate (it 404s with "certificate does not exist yet" before then).
+  If not yet enforced: `gh api -X PUT repos/ParadigmAI/general-synthesis/pages -F https_enforced=true`.
